@@ -6,7 +6,8 @@ import { fetchInfo, fetchStream } from './lib/npo.mjs';
 import { deriveNow } from './lib/now.mjs';
 
 const PORT = Number(process.env.PORT ?? 2000);
-const HOST = process.env.HOST ?? '127.0.0.1';
+// Lokaal alleen op deze computer; op Render (zet zelf RENDER) moet de server van buiten bereikbaar zijn.
+const HOST = process.env.HOST ?? (process.env.RENDER ? '0.0.0.0' : '127.0.0.1');
 const file = (p) => readFile(new URL(p, import.meta.url));
 
 const chartRaw = await file('data/top2000-2026.json');

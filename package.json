@@ -1,0 +1,11 @@
+{
+  "name": "top2000-hub",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "data": "node scripts/build-data.mjs"
+  }
+}

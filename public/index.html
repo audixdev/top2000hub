@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top 2000 hub 2026 (onofficieel)</title>
+<meta name="description" content="Onofficiële hub voor de Top 2000 van 2026: livestream, nu op de radio, de volgende vijf en zoeken in de hele lijst.">
+<meta name="theme-color" content="#d9151b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/barlow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#zoeken">Naar zoeken</a>
+<header class="top">
+  <svg class="bands" viewBox="0 0 460 80" aria-hidden="true"><path fill="#fff" fill-opacity=".1" d="M97 0h96l-17 80H80z"/><path fill="#e0ad52" d="M209 0h24l-17 80h-24z"/><path fill="#6b1317" d="M249 0h211v80H232z"/></svg>
+  <div class="wrap">
+    <h1>Top 2000 hub</h1>
+    <p>Onofficiële fanpagina, editie 2026</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stage">
+  <section class="watch" aria-label="Livestream">
+    <div class="screen">
+      <video id="video" controls muted autoplay playsinline aria-label="Livestream NPO Radio 2"></video>
+      <div class="over">
+        <button id="unmute" class="btn" type="button" hidden>Zet geluid aan</button>
+        <button id="golive" class="btn" type="button" hidden>Naar live</button>
+      </div>
+      <div id="video-msg" class="video-msg" role="status" hidden>
+        <p></p>
+        <button id="retry" class="btn" type="button">Probeer opnieuw</button>
+      </div>
+    </div>
+    <a class="btn main npo" href="https://www.nporadio2.nl/live" target="_blank" rel="noopener">Kijk op NPO<span class="sr"> (opent in een nieuw tabblad)</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 5H5v14h14v-5"/></svg></a>
+    <section class="count" aria-labelledby="count-h">
+      <h2 id="count-h">Tot oud en nieuw</h2>
+      <div id="count" role="timer">
+        <div><b data-u="d">–</b><span>dagen</span></div>
+        <div><b data-u="h">–</b><span>uren</span></div>
+        <div><b data-u="m">–</b><span>minuten</span></div>
+        <div><b data-u="s">–</b><span>seconden</span></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="radio">
+    <div>
+      <h2 id="now-h">Nu op de radio</h2>
+      <div id="now" aria-live="polite" aria-labelledby="now-h"><p class="note">Laden…</p></div>
+      <p id="now-meta" class="note"></p>
+    </div>
+    <div>
+      <h2>De volgende vijf</h2>
+      <ol id="next" class="strips"></ol>
+      <p id="next-note" class="note"></p>
+    </div>
+  </section>
+  </div>
+
+  <section id="zoeken" class="find">
+    <h2><label for="q">Zoek in de lijst</label></h2>
+    <input id="q" type="search" placeholder="Artiest of nummer" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <p id="summary" class="note" role="status"></p>
+    <div id="results"></div>
+    <button id="more" class="btn more" type="button" hidden>Toon meer</button>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Onofficiële fanpagina door audixdev, niet van of namens NPO. Lijst, speelgegevens en livestream komen van <a href="https://www.nporadio2.nl/top2000" target="_blank" rel="noopener">nporadio2.nl</a>.</p>
+</footer>
+<script src="/vendor/hls.min.js" defer></script>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
